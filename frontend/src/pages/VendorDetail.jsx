@@ -25,7 +25,7 @@ const VendorDetail = () => {
     }
     setOrderingItemId(item._id);
     try {
-      const res = await fetch('http://localhost:5000/api/vendors/order', {
+      const res = await fetch('https://eventsphere-ai.onrender.com/api/vendors/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -53,8 +53,8 @@ const VendorDetail = () => {
   const fetchVendorDetails = async () => {
     try {
       const [shopRes, itemsRes] = await Promise.all([
-        fetch(`http://localhost:5000/api/vendors/shop/public/${id}`),
-        fetch(`http://localhost:5000/api/vendors/shop/${id}/items`)
+        fetch(`https://eventsphere-ai.onrender.com/api/vendors/shop/public/${id}`),
+        fetch(`https://eventsphere-ai.onrender.com/api/vendors/shop/${id}/items`)
       ]);
       
       if (shopRes.ok) setVendor(await shopRes.json());
@@ -68,7 +68,7 @@ const VendorDetail = () => {
 
   const handleUnlock = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/create-order', {
+      const res = await fetch('https://eventsphere-ai.onrender.com/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: 25, currency: 'INR', receipt: `unlock_${id}` })

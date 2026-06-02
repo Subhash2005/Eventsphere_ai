@@ -14,7 +14,7 @@ const VendorBookings = () => {
 
   const fetchBookings = async () => {
     try {
-      const res = await fetch(`http://localhost:5000/api/bookings`);
+      const res = await fetch(`https://eventsphere-ai.onrender.com/api/bookings`);
       if (res.ok) {
         const data = await res.json();
         setBookings(data);

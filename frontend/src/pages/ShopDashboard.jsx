@@ -30,7 +30,7 @@ const ShopDashboard = () => {
 
   const fetchShopData = async () => {
     try {
-      const res = await fetch(`http://localhost:5000/api/vendors/shop/user/${user.id || user._id}`);
+      const res = await fetch(`https://eventsphere-ai.onrender.com/api/vendors/shop/user/${user.id || user._id}`);
       if (res.ok) {
         const shopData = await res.json();
         setShop(shopData);
@@ -48,7 +48,7 @@ const ShopDashboard = () => {
 
   const fetchItems = async (shopId) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/vendors/shop/${shopId}/items`);
+      const res = await fetch(`https://eventsphere-ai.onrender.com/api/vendors/shop/${shopId}/items`);
       if (res.ok) setItems(await res.json());
     } catch (err) {
       console.error(err);
@@ -57,7 +57,7 @@ const ShopDashboard = () => {
 
   const fetchOrders = async (vendorId) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/vendors/orders/vendor/${vendorId}`);
+      const res = await fetch(`https://eventsphere-ai.onrender.com/api/vendors/orders/vendor/${vendorId}`);
       if (res.ok) setOrders(await res.json());
     } catch (err) {
       console.error(err);
@@ -67,7 +67,7 @@ const ShopDashboard = () => {
   const handleCreateShop = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/api/vendors/shop', {
+      const res = await fetch('https://eventsphere-ai.onrender.com/api/vendors/shop', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ownerId: user.id || user._id, ...shopForm })
@@ -85,7 +85,7 @@ const ShopDashboard = () => {
   const handleAddItem = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/api/vendors/item', {
+      const res = await fetch('https://eventsphere-ai.onrender.com/api/vendors/item', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ shopId: shop._id, ...itemForm, price: Number(itemForm.price) })

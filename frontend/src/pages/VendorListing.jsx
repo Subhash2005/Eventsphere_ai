@@ -28,7 +28,7 @@ const VendorListing = () => {
 
   const fetchShops = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/vendors/shops');
+      const res = await fetch('https://eventsphere-ai.onrender.com/api/vendors/shops');
       if (res.ok) {
         const data = await res.json();
         // Format to match UI expectations
@@ -56,7 +56,7 @@ const VendorListing = () => {
   const handleViewProfile = async (vendorId) => {
     setProcessingId(vendorId);
     try {
-      const res = await fetch('http://localhost:5000/api/create-order', {
+      const res = await fetch('https://eventsphere-ai.onrender.com/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: 25, currency: 'INR', receipt: `vendor_${vendorId}` })

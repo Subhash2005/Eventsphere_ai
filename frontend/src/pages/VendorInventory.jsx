@@ -20,7 +20,7 @@ const VendorInventory = () => {
   const fetchInventory = async () => {
     try {
       // Fetch all shops to get shop names and their items
-      const res = await fetch('http://localhost:5000/api/vendors/shops');
+      const res = await fetch('https://eventsphere-ai.onrender.com/api/vendors/shops');
       if (res.ok) {
         const shops = await res.json();
         let allItems = [];
@@ -57,7 +57,7 @@ const VendorInventory = () => {
     }
     setOrderingItemId(item._id);
     try {
-      const res = await fetch('http://localhost:5000/api/vendors/order', {
+      const res = await fetch('https://eventsphere-ai.onrender.com/api/vendors/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

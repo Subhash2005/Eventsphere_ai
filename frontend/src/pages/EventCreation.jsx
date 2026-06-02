@@ -33,7 +33,7 @@ const EventCreation = () => {
     setStep(2); // Move to loading state
 
     try {
-      const response = await fetch('http://localhost:5000/api/generate-packages', {
+      const response = await fetch('https://eventsphere-ai.onrender.com/api/generate-packages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -56,7 +56,7 @@ const EventCreation = () => {
     const id = combo.id;
     setProcessingId(id);
     try {
-      const res = await fetch('http://localhost:5000/api/create-order', {
+      const res = await fetch('https://eventsphere-ai.onrender.com/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: 25, currency: 'INR', receipt: `receipt_${id}` })
@@ -74,7 +74,7 @@ const EventCreation = () => {
         handler: async function (response) {
           // Payment Successful, Create Booking in DB
           try {
-            await fetch('http://localhost:5000/api/bookings', {
+            await fetch('https://eventsphere-ai.onrender.com/api/bookings', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
