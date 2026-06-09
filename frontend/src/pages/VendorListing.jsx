@@ -64,7 +64,7 @@ const VendorListing = () => {
       const order = await res.json();
       
       const options = {
-        key: 'rzp_test_YourTestKeyIdHere',
+        key: 'rzp_live_Syq1mUbvv4T55n',
         amount: order.amount,
         currency: order.currency,
         name: "EventSphere AI",

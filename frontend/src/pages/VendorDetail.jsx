@@ -76,7 +76,7 @@ const VendorDetail = () => {
       const order = await res.json();
       
       const options = {
-        key: 'rzp_test_YourTestKeyIdHere', // Live key here later
+        key: 'rzp_live_Syq1mUbvv4T55n', // Live key here later
         amount: order.amount,
         currency: order.currency,
         name: "EventSphere AI",
